@@ -241,7 +241,7 @@ config.keys = {
 
   -- clipboard
   -- CTRL+V pastes the system clipboard. CTRL+SHIFT+V (the default) still works.
-  -- { key = "v", mods = "CTRL", action = act.PasteFrom("Clipboard") },
+  { key = "v", mods = "CTRL", action = act.PasteFrom("Clipboard") },
 
   -- misc
   { key = "f", mods = "LEADER", action = act.Search({ CaseInSensitiveString = "" }) },
@@ -313,6 +313,15 @@ if is_windows then
   config.win32_system_backdrop = "Acrylic"
   config.window_background_opacity = 0.5
   config.window_frame.font_size = 10.0
+
+  -- setting default windows PowerShell 7
+  config.default_domain = 'local'
+  config.default_prog = { 'pwsh.exe', '-NoLogo' }
+  config.default_cwd = 'D:\\koding\\ai-video'
+
+
+  --[[
+  -- setting default WSL ubuntu
   config.wsl_domains = {
     {
       name = "WSL:Ubuntu",
@@ -324,9 +333,12 @@ if is_windows then
   config.default_domain = "WSL:Ubuntu"
   config.launch_menu = {
     { label = "WSL: Ubuntu", domain = { DomainName = "WSL:Ubuntu" } },
-    { label = "PowerShell", args = { "powershell.exe", "-NoLogo" } },
-    { label = "Command Prompt", args = { "cmd.exe" } },
+ {
+      label = 'PowerShell 7',
+      args = { 'pwsh.exe', '-NoLogo' },
+    },    { label = "Command Prompt", args = { "cmd.exe" } },
   }
+  ]]
 end
 
 if is_macos then
